@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="js/guardia.js?v=c9be13e-2612041823" data-parada="45000"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060E28" />
+  <title>Misiones Kämpe · La ciudad</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060E28'/%3E%3Cpath d='M17 4 8 18h7l-2 10 11-15h-7z' fill='%23EDCD45'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fuentes/fuentes.css?v=c9be13e-2612041823" />
+  <link rel="stylesheet" href="css/juego.css?v=c9be13e-2612041823" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="scene" aria-label="La ciudad en 3D"></canvas>
+    <div id="marcadores" aria-label="Avisos de trabajo"></div>
+
+    <div id="carga" class="carga">
+      <img class="carga-logo" src="assets/ui/kampe-dark.png" alt="Kämpe" />
+      <p class="carga-pct"><span id="carga-num">0</span><small>%</small></p>
+      <div class="barra"><i id="carga-barra"></i></div>
+      <p id="carga-frase" class="carga-frase">Encendiendo las farolas…</p>
+    </div>
+
+    <section id="dialogo" class="dialogo" hidden>
+      <div class="cara">
+        <img id="sec" src="assets/ui/secretaria/base.jpg" alt="Lucía, coordinadora de Kämpe" />
+      </div>
+      <div class="bocadillo">
+        <p class="quien">LUCÍA · COORDINADORA</p>
+        <p id="dlg-texto"></p>
+        <button id="dlg-seguir" class="arcade seguir">CONTINUAR ▶</button>
+      </div>
+    </section>
+
+    <p id="aviso" class="aviso arcade" hidden></p>
+
+    <!-- Recoger el material: las 3 piezas de la misión en el centro, sobre el plano del jugador y la furgoneta. -->
+    <section id="recoger" class="recoger" hidden>
+      <p class="arcade rec-titulo">CARGA LA FURGONETA</p>
+      <div class="rec-zona">
+        <div id="rec-globo" class="rec-globo" hidden><span></span></div>
+        <div id="rec-slots" class="rec-slots"></div>
+      </div>
+    </section>
+
+    <!-- Objetivo de misión: marcador sobre el objeto 3D y franja inferior. Toca en cualquier sitio. -->
+    <div id="objetivo" class="objetivo" hidden aria-hidden="true"><span class="objetivo-halo"></span><span class="objetivo-flecha"></span></div>
+    <div id="prompt" class="prompt" hidden>
+      <div class="prompt-caja">
+        <span class="prompt-icono" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M26 6c3 0 5 2 5 5v17l3-1c2-1 5 0 6 2l1 1 2-1c2-1 5 0 6 2l1 1 1-.4c3-1 6 1 6 4v11c0 9-7 16-16 16h-4c-6 0-11-3-14-8l-9-15c-1-2-1-5 2-6s5 0 6 2l3 5V11c0-3 2-5 5-5z" /></svg></span>
+        <div>
+          <p class="prompt-titulo" id="prompt-titulo"></p>
+          <p class="prompt-sub">Toca la pantalla</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Distancia al destino mientras se conduce -->
+    <div id="distancia" class="distancia" hidden>
+      <p class="etq">DESTINO</p>
+      <p class="num"><span id="dist-num">0</span><small>m</small></p>
+    </div>
+
+    <!-- Deslizar para girar -->
+    <div id="giro" class="giro" hidden>
+      <div class="giro-capsula">
+        <div class="giro-pista">
+          <span class="chev"></span><span class="chev"></span><span class="chev"></span>
+          <svg class="dedo" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 6c3 0 5 2 5 5v17l3-1c2-1 5 0 6 2l1 1 2-1c2-1 5 0 6 2l1 1 1-.4c3-1 6 1 6 4v11c0 9-7 16-16 16h-4c-6 0-11-3-14-8l-9-15c-1-2-1-5 2-6s5 0 6 2l3 5V11c0-3 2-5 5-5z" /></svg>
+        </div>
+        <p class="arcade giro-texto">DESLIZA</p>
+      </div>
+    </div>
+
+    <!-- Lo que se está haciendo con cada pieza («Montando la estructura…»), arriba, centrado -->
+    <p id="accion" class="accion" hidden></p>
+
+    <!-- Bandeja de instalación: las 3 piezas elegidas -->
+    <p id="bandeja-texto" class="bandeja-texto" hidden></p>
+    <div id="bandeja" class="bandeja" hidden></div>
+
+    <!-- Tarjeta de salida profesional -->
+    <section id="tarjeta" class="tarjeta" hidden>
+      <button id="t-cerrar" class="t-cerrar" aria-label="Cerrar">✕</button>
+      <img id="t-foto" alt="" />
+      <div class="t-cuerpo">
+        <span class="chip">SALIDA PROFESIONAL</span>
+        <h2 id="t-titulo"></h2>
+        <p id="t-texto"></p>
+        <p id="t-curso" class="curso"></p>
+        <a id="t-info" class="seguir" href="https://www.kampe.pro/" target="_blank" rel="noopener">¡Infórmate en Kämpe! <span class="flecha-s">▶</span></a>
+      </div>
+    </section>
+    <!-- Volver a la selección para probar otro oficio (solo con el mapa libre) -->
+    <a id="otros-oficios" class="otros-oficios" href="index.html" hidden>Ver otros oficios <span aria-hidden="true">›</span></a>
+
+    <!-- Fundido a negro para entrar y salir de las salas interiores -->
+    <div id="fundido" class="fundido" aria-hidden="true"></div>
+    <pre id="hud" class="hud"></pre>
+  </main>
+  <div class="rotar" role="alert">
+    <div class="rotar-icono" aria-hidden="true"></div>
+    <p>Gira el móvil</p>
+    <span>El juego se juega en vertical</span>
+  </div>
+  <script type="module" src="js/juego/main.js?v=c9be13e-2612041823"></script>
+</body>
+</html>

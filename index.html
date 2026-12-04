@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="js/guardia.js?v=c9be13e-2612041823" data-parada="40000"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#060E28" />
+  <title>Misiones Kämpe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060E28'/%3E%3Cpath d='M17 4 8 18h7l-2 10 11-15h-7z' fill='%23EDCD45'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fuentes/fuentes.css?v=c9be13e-2612041823" />
+  <link rel="stylesheet" href="css/ciudad.css?v=c9be13e-2612041823" />
+</head>
+<body>
+  <canvas id="skyline" aria-hidden="true"></canvas>
+  <canvas id="scene" aria-label="Personajes en 3D. Arrastra para girarlos."></canvas>
+  <div class="cargando" aria-live="polite"><span class="anillo"></span><p>Cargando oficios…</p></div>
+
+  <header class="top">
+    <p class="eyebrow">Misiones Kämpe</p>
+    <h1>Elige tu <em>oficio</em></h1>
+  </header>
+
+  <button class="nav prev" id="prev" aria-label="Oficio anterior"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M19 4 5 20l14 16"/></svg></button>
+  <button class="nav next" id="next" aria-label="Oficio siguiente"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M5 4l14 16L5 36"/></svg></button>
+
+  <section class="sheet" id="sheet">
+    <h2 id="c-name"></h2>
+    <p id="c-text"></p>
+    <button class="btn-primary" id="play"><span id="play-label">Jugar</span></button>
+    <p class="note" id="note"></p>
+  </section>
+
+  <aside class="movil" id="movil" hidden>
+    <div id="movil-qr"></div>
+    <div>
+      <strong>Pruébalo en el móvil</strong>
+      <span>Misma wifi que este PC</span>
+      <code id="movil-url"></code>
+    </div>
+    <button id="movil-cerrar" aria-label="Ocultar">×</button>
+  </aside>
+
+  <div class="rotar" id="rotar" role="alert">
+    <div class="rotar-icono" aria-hidden="true"></div>
+    <p>Gira el móvil</p>
+    <span>El juego se juega en vertical</span>
+  </div>
+
+  <pre id="hud" class="hud"></pre>
+  <script src="vendor/qrcode.js"></script>
+  <script type="module" src="js/main.js?v=c9be13e-2612041823"></script>
+</body>
+</html>
