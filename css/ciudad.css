@@ -1,0 +1,164 @@
+:root {
+  --navy-deep: #060e28;
+  --navy: #0a224d;
+  --yellow: #edcd45;
+  --teal-light: #5cc7ac;
+  --coral: #e7566d;
+  --blue: #2a6fdb;
+  --white: #ffffff;
+  --muted: #aab4cc;
+  --accent: var(--yellow);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: radial-gradient(120% 70% at 50% 35%, #13265a 0%, var(--navy-deep) 70%);
+  color: var(--white);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: none;
+}
+#skyline, #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#skyline { filter: blur(2.5px); opacity: 0.9; }
+
+/* Cabecera */
+.top {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: max(18px, env(safe-area-inset-top)) 20px 0;
+  text-align: center; pointer-events: none;
+}
+.eyebrow {
+  font: 600 12px/1 "Manrope", sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--teal-light);
+}
+h1 {
+  margin-top: 8px;
+  font: 800 clamp(30px, 8.5vw, 52px)/1 "Manrope", sans-serif; letter-spacing: -0.02em;
+}
+h1 em { font: italic 400 1.12em/1 "Instrument Serif", serif; color: var(--accent); letter-spacing: 0; }
+
+/* Flechas del carrusel: chevrones gruesos de recreativa, sin círculo, con un vaivén que invita a tocar */
+.nav {
+  position: fixed; top: 40%; width: 64px; height: 96px; margin-top: -48px;
+  border: 0; background: none; padding: 0; cursor: pointer; color: var(--accent);
+  display: grid; place-items: center; touch-action: manipulation;
+}
+.nav svg {
+  width: 30px; height: 50px; overflow: visible;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+.nav path { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.nav.prev { left: 4px; } .nav.next { right: 4px; }
+.nav.prev svg { animation: empuja-izq 1.4s ease-in-out infinite; }
+.nav.next svg { animation: empuja-der 1.4s ease-in-out infinite; }
+.nav:active svg { transform: scale(0.85); animation: none; }
+@keyframes empuja-izq { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
+@keyframes empuja-der { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+.nav:focus-visible, .btn-primary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* Hoja inferior */
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 18px 22px max(20px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(6, 14, 40, 0) 0%, rgba(6, 14, 40, 0.88) 22%, var(--navy-deep) 100%);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+}
+.sheet h2 { font: 800 clamp(26px, 7vw, 38px)/1.05 "Manrope", sans-serif; letter-spacing: -0.02em; }
+.sheet p { color: var(--muted); font-size: 15px; line-height: 1.4; max-width: 30em; }
+.btn-primary {
+  margin-top: 6px; min-width: 220px; height: 54px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--accent); color: var(--navy-deep);
+  font: 800 18px/1 "Manrope", sans-serif;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 34px;
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: transform 0.15s, filter 0.3s;
+}
+.btn-primary:active { transform: scale(0.97); }
+.btn-primary.flash { animation: destello 1.6s ease-in-out infinite; }
+/* Al tocar «Jugar»: verde de validación con un destello que se expande. */
+.btn-primary.ok {
+  background: #2bd47a; color: #04210f; transform: scale(1.06);
+  box-shadow: 0 0 0 6px rgba(43, 212, 122, 0.3), 0 0 46px rgba(43, 212, 122, 0.85);
+  animation: valida 0.45s ease-out;
+}
+@keyframes valida {
+  0% { transform: scale(0.94); box-shadow: 0 0 0 0 rgba(43, 212, 122, 0.7), 0 0 20px rgba(43, 212, 122, 0.5); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(43, 212, 122, 0), 0 0 46px rgba(43, 212, 122, 0.85); }
+}
+@keyframes destello {
+  0%, 100% { filter: brightness(1); box-shadow: 0 8px 30px color-mix(in srgb, var(--accent) 40%, transparent); }
+  50% { filter: brightness(1.18); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent), 0 8px 44px color-mix(in srgb, var(--accent) 75%, transparent); }
+}
+.btn-primary:disabled { filter: grayscale(1) brightness(0.6); box-shadow: none; cursor: default; }
+.note { min-height: 1.2em; font-size: 13px !important; color: var(--teal-light) !important; }
+
+/* Apaisado (pantalla del stand): la ficha pasa a la derecha */
+@media (min-aspect-ratio: 1/1) {
+  .sheet {
+    left: auto; top: 0; width: min(440px, 38vw); justify-content: center; align-items: flex-start; text-align: left;
+    padding: 40px 40px 40px 20px;
+    background: linear-gradient(90deg, rgba(6, 14, 40, 0) 0%, rgba(6, 14, 40, 0.8) 25%, var(--navy-deep) 100%);
+  }
+  .top { text-align: left; padding-left: 40px; padding-top: 34px; }
+  .nav { top: 50%; }
+  .nav.next { right: calc(min(440px, 38vw) + 12px); }
+}
+
+/* HUD de rendimiento */
+.hud {
+  position: fixed; top: 8px; right: 8px; z-index: 5;
+  font: 11px/1.35 ui-monospace, Consolas, monospace; color: #cfd6e6;
+  background: rgba(0, 0, 0, 0.55); padding: 6px 8px; border-radius: 6px; white-space: pre;
+}
+.hud.hidden { opacity: 0.08; }
+.hud.off { display: none; }
+.hud .ok { color: #5cc7ac; } .hud .warn { color: #edcd45; } .hud .bad { color: #e7566d; }
+
+/* Tarjeta «Pruébalo en el móvil»: solo aparece al abrir el juego en localhost desde el PC */
+.movil {
+  position: fixed; left: 16px; bottom: 16px; z-index: 6; display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px 10px 10px; border-radius: 14px; background: rgba(6, 14, 40, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(6px); font-size: 13px;
+}
+.movil[hidden] { display: none; }
+.movil #movil-qr { width: 104px; height: 104px; background: #fff; border-radius: 8px; padding: 6px; }
+.movil #movil-qr svg { width: 100%; height: 100%; display: block; }
+.movil strong { display: block; font: 800 15px/1.2 "Manrope", sans-serif; }
+.movil span { display: block; color: var(--muted); margin: 2px 0 6px; }
+.movil code { font: 12px ui-monospace, Consolas, monospace; color: var(--yellow); user-select: text; }
+.movil button {
+  align-self: flex-start; background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer;
+}
+
+/* Móvil en horizontal: el juego es vertical en el móvil, se pide girarlo.
+   Las pantallas grandes en apaisado (stand) no entran aquí: no son táctiles finas o tienen más de 540 px de alto. */
+.rotar { display: none; }
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 540px) {
+  .rotar {
+    position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    background: var(--navy-deep); text-align: center;
+  }
+  .rotar p { font: 800 26px/1.1 "Manrope", sans-serif; }
+  .rotar span { color: var(--muted); font-size: 15px; }
+  .rotar-icono {
+    width: 46px; height: 76px; border: 3px solid var(--yellow); border-radius: 9px; margin-bottom: 8px;
+    animation: girar 2.4s ease-in-out infinite;
+  }
+  @keyframes girar { 0%, 30% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0deg); } }
+}
+@media (max-width: 700px) { .movil { display: none !important; } }
+
+/* Mientras se descargan los personajes (en el móvil pueden tardar unos segundos) */
+.cargando {
+  position: fixed; left: 0; right: 0; top: 34%; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  color: var(--muted); font: 600 14px/1 "Instrument Sans", sans-serif; letter-spacing: 0.08em; pointer-events: none;
+  transition: opacity 0.5s;
+}
+.cargando .anillo {
+  width: 44px; height: 44px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.15); border-top-color: var(--accent);
+  animation: gira 0.9s linear infinite;
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+body.loaded .cargando { opacity: 0; }
